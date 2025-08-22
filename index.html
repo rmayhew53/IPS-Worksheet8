@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Python Playground 8</title>
+    <!-- Use Tailwind CSS for a modern, responsive design -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Import Pyodide for running Python in the browser -->
+    <script src="https://cdn.jsdelivr.net/pyodide/v0.25.0/full/pyodide.js"></script>
+    <style>
+        /* Custom CSS for a clean, centered layout */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f6;
+        }
+        .container {
+            max-width: 800px;
+            margin: auto;
+            padding: 2rem;
+        }
+        .code-editor, .code-display {
+            font-family: 'Courier New', Courier, monospace;
+            background-color: #000000; /* Black */
+            color: #e2e8f0; /* text-gray-200 */
+            border-radius: 0.5rem;
+            padding: 1rem;
+            overflow-x: auto;
+        }
+        .output-box {
+            background-color: #1a202c; /* bg-gray-900 */
+            color: #a0aec0; /* text-gray-400 */
+            border-radius: 0.5rem;
+            padding: 1rem;
+            white-space: pre-wrap;
+            min-height: 50px;
+            box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.6);
+        }
+    </style>
+</head>
+<body class="bg-gray-100">
+
+    <div class="container bg-white shadow-xl rounded-2xl my-8">
+
+        <!-- Header and Introduction -->
+        <header class="text-center p-6 border-b border-gray-200">
+            <h1 class="text-4xl font-bold text-gray-800">Python Playground 8</h1>
+            <h2 class="text-2xl font-semibold text-gray-600 mt-2">Building with Functions</h2>
+            <p class="text-gray-500 mt-4">
+                In this worksheet, we'll learn how to define and call our own Python functions to create reusable tools for calculations.
+            </p>
+        </header>
+
+        <!-- Main Content -->
+        <main class="p-6">
+
+            <!-- Part 1: The Average Machine -->
+            <div class="bg-gray-50 p-6 rounded-lg mb-6 border border-gray-200">
+                <h4 class="text-xl font-semibold text-gray-800 mb-2">Part 1: The Average Machine</h4>
+                <p class="text-gray-700 mb-4">Enter three numbers below and see how a Python function can calculate the average. The code for the function is displayed for you to examine.</p>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 w-full mb-4">
+                    <input type="number" id="num1" value="10" class="w-full p-2 border rounded-lg" placeholder="Number 1">
+                    <input type="number" id="num2" value="20" class="w-full p-2 border rounded-lg" placeholder="Number 2">
+                    <input type="number" id="num3" value="30" class="w-full p-2 border rounded-lg" placeholder="Number 3">
+                </div>
+                <div class="flex justify-center">
+                    <button id="runAvg" class="px-8 py-3 bg-indigo-600 text-white font-bold rounded-lg shadow-md hover:bg-indigo-700 transition-colors">Calculate Average</button>
+                </div>
+                <div class="mt-4 text-center">
+                    <p id="avgResult" class="text-lg font-medium text-gray-800">The average is: 20</p>
+                </div>
+                <p class="font-semibold mt-4">The Code:</p>
+                <pre class="code-display">def find_average(a, b, c):
+    total = a + b + c
+    average = total / 3
+    return average</pre>
+                <div class="bg-white p-4 rounded-lg border border-gray-300 mt-6">
+                    <p class="font-semibold text-gray-800">Analysis Questions:</p>
+                    <textarea id="answer1" class="w-full mt-2 p-2 border border-gray-300 rounded-lg h-24" placeholder="Type your answers here...">1. What are the *arguments* (inputs) for the `find_average` function?
+
+2. What does the `return` keyword do?
+</textarea>
+                </div>
+            </div>
+
+            <!-- Part 2: Fix the Broken Function -->
+            <div class="bg-gray-50 p-6 rounded-lg mb-6 border border-gray-200">
+                <h4 class="text-xl font-semibold text-gray-800 mb-2">Part 2: Fix the Broken Function</h4>
+                <p class="text-gray-700 mb-4">The function below is supposed to calculate the area of a rectangle, but it has a bug. Fix the code so it correctly calculates and prints the area (50).</p>
+                <div class="code-editor">
+                    <textarea id="code2" class="w-full h-48 bg-transparent text-gray-200 border-none outline-none resize-none">def calculate_area(length, width):
+    # This function should multiply length and width
+    area = length + width
+    return area
+
+# Test the function
+rect_length = 10
+rect_width = 5
+calculated_area = calculate_area(rect_length, rect_width)
+
+print(f"The area of a 10x5 rectangle is: {calculated_area}")
+</textarea>
+                </div>
+                <div class="flex justify-end mt-4">
+                    <button id="runCode2" class="px-6 py-2 bg-green-600 text-white font-bold rounded-lg shadow-md hover:bg-green-700 transition-colors">Run Code</button>
+                </div>
+                <div class="mt-4">
+                    <p class="font-semibold text-gray-800">Output:</p>
+                    <pre id="output2" class="output-box"></pre>
+                </div>
+            </div>
+
+            <!-- Part 3: Code a Conversion Function from Scratch -->
+            <div class="bg-gray-50 p-6 rounded-lg mb-6 border border-gray-200">
+                <h4 class="text-xl font-semibold text-gray-800 mb-2">Part 3: Code a Conversion Function from Scratch</h4>
+                <p class="text-gray-700 mb-4">The formula to convert Celsius to Fahrenheit is `F = (C * 9/5) + 32`. <strong>Your task is to write a Python function called `celsius_to_fahrenheit` that takes one argument and returns the temperature in Fahrenheit.</strong></p>
+                <div class="code-editor">
+                    <textarea id="code3" class="w-full h-48 bg-transparent text-gray-200 border-none outline-none resize-none"># Define your function here.
+# It should be named celsius_to_fahrenheit and take one argument.
+# def ...
+
+
+# Test case: Convert 20 degrees Celsius
+temp_celsius = 20
+temp_fahrenheit = celsius_to_fahrenheit(temp_celsius)
+
+print(f"{temp_celsius} degrees Celsius is equal to {temp_fahrenheit} degrees Fahrenheit.")
+</textarea>
+                </div>
+                <div class="flex justify-end mt-4">
+                    <button id="runCode3" class="px-6 py-2 bg-green-600 text-white font-bold rounded-lg shadow-md hover:bg-green-700 transition-colors">Run Code</button>
+                </div>
+                <div class="mt-4">
+                    <p class="font-semibold text-gray-800">Output:</p>
+                    <pre id="output3" class="output-box"></pre>
+                </div>
+            </div>
+
+            <!-- Part 4: Challenge - A Reusable Probability Calculator -->
+            <div class="bg-gray-50 p-6 rounded-lg mb-6 border border-gray-200">
+                <h4 class="text-xl font-semibold text-gray-800 mb-2">Part 4: Challenge - A Reusable Probability Calculator</h4>
+                <p class="text-gray-700 mb-4">Functions let us create reusable tools. <strong>Your task is to write a function called `theoretical_probability` that takes `favorable_outcomes` and `total_outcomes` as arguments and returns the probability.</strong> Then, use your function to solve the two problems below.</p>
+                <div class="code-editor">
+                    <textarea id="code4" class="w-full h-64 bg-transparent text-gray-200 border-none outline-none resize-none"># Define your reusable probability function here.
+# def theoretical_probability(...):
+
+
+# Problem 1: What is the probability of rolling a 3 on a six-sided die?
+prob_1 = theoretical_probability(1, 6)
+print(f"The probability of rolling a 3 is: {prob_1:.3f}")
+
+# Problem 2: A bag has 5 red marbles and 3 blue marbles.
+# What is the probability of drawing a blue marble?
+total_marbles = 5 + 3
+prob_2 = theoretical_probability(3, total_marbles)
+print(f"The probability of drawing a blue marble is: {prob_2:.3f}")
+</textarea>
+                </div>
+                <div class="flex justify-end mt-4">
+                    <button id="runCode4" class="px-6 py-2 bg-green-600 text-white font-bold rounded-lg shadow-md hover:bg-green-700 transition-colors">Run Code</button>
+                </div>
+                <div class="mt-4">
+                    <p class="font-semibold text-gray-800">Output:</p>
+                    <pre id="output4" class="output-box"></pre>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        let pyodide;
+        let isPyodideReady = false;
+
+        // --- Event Listeners ---
+        document.getElementById('runAvg').addEventListener('click', () => {
+            const num1 = parseFloat(document.getElementById('num1').value);
+            const num2 = parseFloat(document.getElementById('num2').value);
+            const num3 = parseFloat(document.getElementById('num3').value);
+            const resultEl = document.getElementById('avgResult');
+
+            if ([num1, num2, num3].some(isNaN)) {
+                resultEl.textContent = "Please enter valid numbers.";
+                return;
+            }
+            const average = (num1 + num2 + num3) / 3;
+            resultEl.textContent = `The average is: ${average.toFixed(2)}`;
+        });
+
+        // --- Pyodide Setup ---
+        const runCode2Button = document.getElementById('runCode2');
+        const code2Textarea = document.getElementById('code2');
+        const output2Pre = document.getElementById('output2');
+        const runCode3Button = document.getElementById('runCode3');
+        const code3Textarea = document.getElementById('code3');
+        const output3Pre = document.getElementById('output3');
+        const runCode4Button = document.getElementById('runCode4');
+        const code4Textarea = document.getElementById('code4');
+        const output4Pre = document.getElementById('output4');
+
+        async function loadPyodideAndSetButtons() {
+            const outputs = [output2Pre, output3Pre, output4Pre];
+            outputs.forEach(o => o.textContent = 'Loading Python interpreter...');
+            const buttons = [runCode2Button, runCode3Button, runCode4Button];
+            buttons.forEach(b => b.disabled = true);
+
+            try {
+                pyodide = await loadPyodide();
+                isPyodideReady = true;
+                outputs.forEach(o => o.textContent = 'Python interpreter loaded. Ready to run code!');
+            } catch (error) {
+                console.error("Pyodide loading failed:", error);
+                outputs.forEach(o => o.textContent = 'Failed to load Python. Please refresh the page.');
+            } finally {
+                buttons.forEach(b => b.disabled = false);
+            }
+        }
+
+        runCode2Button.addEventListener('click', () => runPythonCode(code2Textarea.value, output2Pre));
+        runCode3Button.addEventListener('click', () => runPythonCode(code3Textarea.value, output3Pre));
+        runCode4Button.addEventListener('click', () => runPythonCode(code4Textarea.value, output4Pre));
+
+        async function runPythonCode(code, outputElement) {
+            outputElement.textContent = 'Running...';
+            if (!isPyodideReady) {
+                outputElement.textContent = 'Pyodide is not loaded yet.';
+                return;
+            }
+            try {
+                await pyodide.runPythonAsync(`
+import sys, io
+sys.stdout = io.StringIO()
+                `);
+                await pyodide.runPythonAsync(code);
+                let output = await pyodide.runPythonAsync("sys.stdout.getvalue()");
+                outputElement.textContent = output;
+            } catch (error) {
+                let errorMessage = await pyodide.runPythonAsync("sys.stdout.getvalue()");
+                outputElement.textContent = `Error:\n${error}\n\nPython Output:\n${errorMessage}`;
+            } finally {
+                await pyodide.runPythonAsync("sys.stdout = sys.__stdout__");
+            }
+        }
+
+        window.onload = loadPyodideAndSetButtons;
+    </script>
+</body>
+</html>
